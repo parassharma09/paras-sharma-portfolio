@@ -36,7 +36,7 @@ The figures in `assets/script.js` were copied from the project's Excel model. Th
 | `E` | Year 3 net profit of the two entry models |
 | `S` | The primary financial model and the optional growth case |
 | `T` | All 8 stress-test results |
-| `C` and `U` | Customers and net cash used, month by month |
+| `C` and `U` | Active paying customers and net cash used, month by month |
 
 Some figures are also written in the text of `index.html`, including the GST sensitivity table, so check both files.
 
