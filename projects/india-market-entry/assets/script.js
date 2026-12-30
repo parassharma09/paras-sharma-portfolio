@@ -24,7 +24,7 @@ const M=[
 {n:'3.7 million',t:'Daily smokers',v:3.67e6,k:'pub',x:'55%',c:'55% of smokers smoke every day.'},
 {n:'0.83 million',t:'10 or more a day',v:.826e6,k:'pub',x:'22.5%',c:'22.5% of daily smokers. They would use the most refills.'},
 {n:'0.25 million',t:'In eight metros (SAM)',v:247841,k:'asm',x:'30%',c:'30% of the group, 247,841 in the model. This is the target segment.'},
-{n:'5,077',t:'Active customers at Month 36',v:5077,k:'fc',x:'2.0%',c:'About 2.0% of the SAM, or a tenth of one dot. Assumes 1.5% buy each year at first and 65% stay for a year.'}];
+{n:'5,077',t:'Active paying customers at Month 36',v:5077,k:'fc',x:'2.0%',c:'About 2.0% of the SAM, or a tenth of one dot. Assumes 1.5% buy each year at first and 65% stay for a year.'}];
 const KD={pub:'Published data',asm:'Team assumption',fc:'Forecast'};
 const TAM=1464e6*.76*.04,SAM0=TAM*.15*.55*.225*.3,mil=v=>`${(v/1e6).toFixed(v<1e6?2:1)} million`;let pr=15,mt=30;
 $('rows').innerHTML=M.map(m=>`<li><button class="${m.k}"><span>${m.t}<em>${KD[m.k]}</em></span><u>${m.x}</u><b>${m.n}</b><small><q>${m.c}</q></small></button></li>`).join('');
@@ -61,7 +61,7 @@ const sam=()=>{
   rq[5].textContent=`About 2.0% of the SAM, or ${Math.round(M[5].v/445)}% of one dot. Assumes 1.5% buy each year at first and 65% stay for a year.`;
   const d=Math.round((M[4].v/SAM0-1)*100);tween($('sam'),M[4].v,inr,300);tween($('cuN'),M[5].v,inr,300);
   $('samNote').textContent=own?'people in the serviceable market':`people in the serviceable market, ${d<0?'−':'+'}${Math.abs(d)}% against the base case`;
-  $('cuT').textContent=own?'forecast customers at Month 36':'forecast customers at Month 36. The rest of this page keeps the base case of 5,077.';
+  $('cuT').textContent=own?'forecast active paying customers at Month 36':'forecast active paying customers at Month 36. The rest of this page keeps the base case of 5,077.';
   $('aReset').hidden=own;if(!raf)raf=requestAnimationFrame(move)};
 onRange('a1',sam);onRange('a2',sam);$('aReset').addEventListener('click',()=>{$('a1').value=15;$('a2').value=30;fill($('a1'));fill($('a2'));sam();$('a1').focus()});sam();
 
@@ -80,7 +80,7 @@ onRange('pk',packs);$('mk').addEventListener('change',packs);packs();new ResizeO
 
 /* 6 Primary model and optional growth case, rupees crore: y = net profit in Years 1 to 3, b = Year 3 break-even customers */
 const S=[
-{t:'Primary financial model',r:19.2789,e:6.42,p:32.8211,f:38,u:27.9876,c:5077,b:3620,y:[-14.3946,-7.2383,3.4616],x:'The forecast used for planning, at a provisional 18% GST.',n:'Break-even is the average number of customers needed during Year 3. The forecast average is 4,529, which leaves about 20% of room.'},
+{t:'Primary financial model',r:19.2789,e:6.42,p:32.8211,f:38,u:27.9876,c:5077,b:3620,y:[-14.3946,-7.2383,3.4616],x:'The forecast used for planning, at a provisional 18% GST.',n:'Break-even is the average number of active paying customers needed during Year 3. The forecast average is 4,529, which leaves about 20% of room.'},
 {t:'Optional growth case',r:26.8922,e:10.1379,p:36.3944,f:40,u:28.7220,c:8451,y:[-14.3946,-8.1509,6.5129],x:'An untested target, not the forecast. It needs more outlets to bring 22.5% more buyers, and 0.5% of premium smokers of 5 to 9 a day to buy each year.',n:'Break-even customers are worked out for the primary model only.'}];
 $('yrs').innerHTML=[1,2,3].map(y=>`<div><i></i><b></b><span>Year ${y}</span></div>`).join('');const yd=all('#yrs div');
 const scen=i=>{const s=S[i];$('pmT').textContent=s.t;$('fn').textContent=s.n;$('f7').textContent=s.b?inr(s.b):'–';[['f1',s.r],['f2',s.e],['f0',s.y[2]],['f3',s.p],['f4',s.f],['f6',s.u]].forEach(a=>tween($(a[0]),a[1],cr));tween($('f5'),s.c,inr);$('ft').textContent=s.x;[['b1',s.r],['b2',s.e],['b0',s.y[2]]].forEach(a=>$(a[0]).style.width=a[1]/26.89*100+'%');
@@ -94,11 +94,11 @@ const stress=()=>{const v=T[sx.map(b=>+b.checked).join('')],c=sx.filter(b=>b.che
   $('stB').style.cssText=`width:${w}%;left:${v<0?z-w:z}%;background:${v<0?'var(--ink)':'var(--o)'}`;$('stT').textContent=!c?'Year 3 net profit in the primary model. No changes applied.':`Primary model with ${c} change${c>1?'s':''}. `+(v<0?'Year 3 makes a loss.':v<1?'Still profitable in Year 3, with almost no room left.':'Still profitable in Year 3.')};
 sx.forEach(b=>b.addEventListener('change',stress));stress();
 
-/* 7 Roadmap: active customers at each month end, base forecast */
+/* 7 Roadmap: active paying customers at each month end, base forecast. Pilot sales start in Month 4, commercial sales in Month 10 */
 const C=[0,0,0,76,149,220,289,355,418,556,764,1042,1309,1567,1816,2057,2289,2512,2728,2936,3137,3331,3518,3698,3872,4040,4201,4332,4459,4580,4698,4811,4920,5001,5052,5077];
 /* Net cash used by each month end, ₹ crore, from the workbook */
 const U=[1.5444,2.5889,3.6333,9.7801,10.404,11.0057,11.586,12.1458,12.6856,20.3484,23.512,26.6717,28.6201,29.9877,31.2773,31.5752,31.8006,31.956,32.0439,32.0667,32.2156,32.3155,32.3498,32.321,32.8211,32.6622,32.4447,32.1407,31.7855,31.3863,30.9447,30.462,29.9397,29.3492,28.6952,27.9876];
-const G=[{a:1,b:3,t:'Research',d:'Customer research, retailer and distributor interviews, and a written tax opinion.'},{a:4,b:9,t:'Two-metro pilot',d:'Test buying, refill behaviour, distribution and age checks with real customers.'},{a:10,b:12,t:'Launch',f:'Commercial launch',d:'Open all eight metros by Month 12.'},{a:13,b:24,t:'Consolidation',d:'Follow retention, check whether more outlets bring more buyers, and test prices.'},{a:25,b:36,t:'Profitability',d:'Target 5,077 active customers and ₹3.5 crore of Year 3 net profit in the primary model.'}];
+const G=[{a:1,b:3,t:'Research',d:'Customer research, retailer and distributor interviews, and a written tax opinion.'},{a:4,b:9,t:'Two-metro pilot',d:'Paid sales in two metros test buying, refills, distribution and age checks. They follow the Month 3 decision. Commercial launch starts in Month 10, if the pilot succeeds.'},{a:10,b:12,t:'Launch',f:'Commercial launch',d:'Open all eight metros by Month 12.'},{a:13,b:24,t:'Consolidation',d:'Follow retention, check whether more outlets bring more buyers, and test prices.'},{a:25,b:36,t:'Profitability',d:'Target 5,077 active paying customers and ₹3.5 crore of Year 3 net profit in the primary model.'}];
 $('stg').innerHTML=G.map(g=>`<button><span><q>Months </q>${g.a}–${g.b}</span><b>${g.t}</b></button>`).join('');$('bars').innerHTML=C.map(c=>`<i style="--h:${Math.max(.7,c/50.77)}%"></i>`).join('');
 const gb=all('#stg button'),bi=all('#bars i'),gl=all('#gates li'),mon=$('mon');let timer=0;
 const month=m=>{mon.value=m;fill(mon);mon.setAttribute('aria-valuetext','Month '+m);const s=G.findIndex(g=>m<=g.b);bi.forEach((b,i)=>b.classList.toggle('on',i<m));press(gb,s);gl.forEach(l=>l.classList.toggle('on',+l.firstElementChild.dataset.m===m));
