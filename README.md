@@ -1,14 +1,12 @@
 # Paras Sharma: project portfolio
 
-My consulting, strategy and analytics projects, published as pages you can open in a browser.
+My consulting and strategy projects, published as pages you can open in a browser.
 
 **Live portfolio:** https://parassharma09.github.io/paras-sharma-portfolio/
 
-| Project | Area | Status |
-| --- | --- | --- |
-| [India Market Entry Strategy](https://parassharma09.github.io/paras-sharma-portfolio/projects/india-market-entry/) | Market entry, strategy, financial modelling | Published |
-
-More areas will follow: digital transformation, business analytics, financial modelling, SQL and Power BI.
+| Project | Area |
+| --- | --- |
+| [India Market Entry Strategy](https://parassharma09.github.io/paras-sharma-portfolio/projects/india-market-entry/) | Market entry, strategy, financial modelling |
 
 ## How the repository is organised
 
@@ -22,27 +20,24 @@ paras-sharma-portfolio/
 │   ├── images/                 Homepage pictures
 │   └── styles/portfolio.css    Homepage design
 └── projects/
-    ├── _template/              Copy this folder to start a new project
-    ├── india-market-entry/     Finished project
-    ├── digital-transformation/ Reserved
-    ├── business-analytics/     Reserved
-    └── other-projects/         Reserved
+    ├── india-market-entry/     India Market Entry Strategy
+    └── _template/              Blank page to copy when adding a project
 ```
 
 Each project sits in its own folder with its own `index.html` and `assets`. Changing one project cannot break another.
 
-## Add a new project
+## Add a completed project
 
 ### 1. Add the folder
 
-1. Choose a short folder name in small letters with hyphens, such as `sales-dashboard`. It becomes part of the link.
+1. Choose a short folder name in small letters with hyphens, such as `project-name`. It becomes part of the link.
 2. On GitHub, open the `projects` folder and select **Add file**, then **Upload files**.
 3. Drag the whole project folder from your computer into the page and select **Commit changes**.
 
 The folder should look like this:
 
 ```text
-projects/sales-dashboard/
+projects/project-name/
 ├── index.html      The page itself. It must have this exact name
 ├── README.md       Short description of the project
 └── assets/         Pictures, data, styles and scripts used by the page
@@ -58,20 +53,19 @@ Open `index.html` in the main folder, select the pencil icon, and find `ADD NEW 
 
 ```html
 <article class="card">
-<img src="projects/sales-dashboard/assets/card.png" alt="What the picture shows">
-<p class="kind">Business analytics</p>
+<img src="projects/project-name/assets/card.png" alt="What the picture shows">
+<p class="kind">Project area</p>
 <h3>Project name</h3>
 <p>One or two sentences on the question and the result.</p>
-<a class="button" href="projects/sales-dashboard/index.html">Open the project</a>
+<a class="button" href="projects/project-name/index.html">Open the project</a>
 </article>
 ```
 
 The picture is optional, so delete the `<img>` line if you have none. A 16:9 picture about 1200 pixels wide works best. The layout adjusts by itself to any number of cards.
 
-### 3. Tidy up
+### 3. Update this file
 
-- Delete the matching line under `Coming next` in `index.html`.
-- Add a row to the project table at the top of this file.
+Add a row to the project table at the top.
 
 ## Update an existing project
 
