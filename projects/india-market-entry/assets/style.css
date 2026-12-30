@@ -81,6 +81,9 @@ h1{width:max-content}h1 span{white-space:nowrap}
 
 .cmpr thead button{display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:12px}.cmpr thead button::before{content:'';box-sizing:border-box;width:18px;height:18px;flex:none;border-radius:50%;border:2px solid var(--ink);transition:.2s}.cmpr thead [aria-pressed=true]::before{border:6px solid var(--o)}.cmpr thead small{flex-basis:100%;padding-inline-start:30px;margin:0}
 
+.buys{margin-top:clamp(40px,5vw,64px)}.buys .ps{margin-top:18px}.buys .note{margin-top:24px}
+@media(min-width:861px){.ps.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* 5 Economics */
 .eco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(40px,5vw,68px)}.eco>div{border-top:1px solid var(--ink);padding-top:16px}.eco .fig{font-size:clamp(42px,4.6vw,62px);margin-top:14px}.out{border-top:1px solid var(--r);margin-top:18px;padding-top:14px}.out b{display:block;font:400 clamp(25px,2.3vw,31px)/1.15 var(--serif);font-variant-numeric:lining-nums}
 .scale{margin-top:clamp(44px,5vw,68px)}.scale div{margin-top:16px}.scale i{display:block;height:34px;transform-origin:0 0;transition:transform 1.3s var(--e) .2s}.scale span{font-size:15px}.ls{width:3.1%;background:var(--ink)}.yr{background:repeating-linear-gradient(90deg,var(--o) 0 calc(100%/55 - 2px),#fff calc(100%/55 - 2px) calc(100%/55))}.js .rv:not(.on) .scale i,.js .scale:not(.on) i{transform:scaleX(0)}
