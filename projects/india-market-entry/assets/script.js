@@ -65,13 +65,11 @@ const sam=()=>{
   $('aReset').hidden=own;if(!raf)raf=requestAnimationFrame(move)};
 onRange('a1',sam);onRange('a2',sam);$('aReset').addEventListener('click',()=>{$('a1').value=15;$('a2').value=30;fill($('a1'));fill($('a2'));sam();$('a1').focus()});sam();
 
-/* 4 Entry model: Year 3 net profit from the workbook, [18% GST, 40% GST] */
-const E=[[4.65797,2.04343],[3.46162,.43207]],rt=all('#cmpr thead button'),cg=all('#cg button');let mo=1,gs=0;
-const about=v=>`about ₹${v.toFixed(1)} crore`;
-const model=()=>{press(rt,mo);press(cg,gs);$('cmpr').dataset.on=mo;[0,1].forEach(i=>tween($('p'+i),E[i][gs],cr));
-  const gap=about(E[0][gs]-E[1][gs]),g=['18%','40%'][gs];
-  $('why').textContent=mo?`Control costs ${gap} of projected Year 3 profit at ${g} GST, leaving ${about(E[1][gs])}. It is worth paying, because the client’s trouble began with underage use and the business depends on repeat purchases it must be able to see.`:`Distributor-only would earn ${gap} more in Year 3 at ${g} GST, or ${about(E[0][gs])}. In return, the client would give up control of age checks and would not see who comes back for refills.`};
-rt.forEach((b,i)=>b.addEventListener('click',()=>{mo=i;model()}));cg.forEach((b,i)=>b.addEventListener('click',()=>{gs=i;model()}));model();
+/* 4 Entry model: Year 3 net profit from the workbook, primary model */
+const E=[4.65797,3.46162],rt=all('#cmpr thead button');
+const about=v=>`about ₹${v.toFixed(1)} crore`,gap=about(E[0]-E[1]);
+const model=i=>{press(rt,i);$('cmpr').dataset.on=i;$('why').textContent=i?`Control costs ${gap} of projected Year 3 profit, leaving ${about(E[1])}. It is worth paying, because the client’s trouble began with underage use and the business depends on repeat purchases it must be able to see.`:`Distributor-only would earn ${gap} more in Year 3, or ${about(E[0])}. In return, the client would give up control of age checks and would not see who comes back for refills.`};
+rt.forEach((b,i)=>b.addEventListener('click',()=>model(i)));model(1);
 
 /* 5 Balance per customer after n refill packs */
 $('packs').innerHTML='<div><i></i></div>'.repeat(13)+'<u></u><em></em>';const pc=all('#packs div'),zl=$('packs').querySelector('u'),be0=$('packs').querySelector('em');
@@ -80,29 +78,27 @@ const packs=()=>{const n=+$('pk').value,m=$('mk').checked,f=k=>(m?-4145.07:-1145
   const be=m?7:2;be0.style.left=be/13*100+'%';be0.style.bottom=100-z+f(be)/H*100+'%';be0.textContent=`Paid back at pack ${be}`;be0.style.height='';{const W=$('packs').clientWidth/13,k=Math.min(12,be+Math.ceil(be0.offsetWidth/W));be0.style.height=`calc(${(f(k)-f(be))/H*100}% + 30px)`}$('pkO').textContent=n;$('balN').classList.toggle('neg',f(n)<0);tween($('balN'),f(n),rs,350);$('balT').textContent=n===0?`after the starter bundle${m?' and marketing':''}`:n<be?`after ${n} pack${n>1?'s':''}, not yet paid back`:n===be?`paid back by pack ${be}`:`after ${n} packs, paid back at pack ${be}`};
 onRange('pk',packs);$('mk').addEventListener('change',packs);packs();new ResizeObserver(packs).observe($('packs'));
 
-/* 6 Scenarios, rupees crore: y = net profit in Years 1 to 3 */
+/* 6 Primary model and optional growth case, rupees crore: y = net profit in Years 1 to 3, b = Year 3 break-even customers */
 const S=[
-{t:'Base case',g:'18% GST',k:'Forecast',r:19.2789,e:6.42,p:32.8211,f:38,u:27.9936,c:5077,y:[-14.3946,-7.2383,3.4616],x:'The forecast used for planning. It holds only if 18% GST is confirmed.'},
-{t:'Growth case',g:'18% GST',k:'Target, untested',r:26.8922,e:10.1379,p:36.3944,f:40,u:28.7220,c:8451,y:[-14.3946,-8.1509,6.5129],x:'Needs two untested assumptions: more outlets bring 22.5% more buyers, and 0.5% of premium smokers of 5 to 9 a day buy each year.'},
-{t:'Base case',g:'40% GST',k:'Forecast',r:16.2494,e:3.3904,p:34.2686,f:38,u:32.0129,c:5077,y:[-14.5931,-8.8772,.4321],x:'Same customers and prices, more tax. Contribution on a refill pack falls from about ₹682 to about ₹566.'}];
-$('scen').innerHTML=S.map(s=>`<button><span><b>${s.t}</b>, ${s.g}</span><b class="fig">${cr(s.y[2])}</b><small>${s.k}</small></button>`).join('');
-$('yrs').innerHTML=[1,2,3].map(y=>`<div><i></i><b></b><span>Year ${y}</span></div>`).join('');const sb=all('#scen button'),yd=all('#yrs div');
-const scen=i=>{const s=S[i];press(sb,i);[['f1',s.r],['f2',s.e],['f0',s.y[2]],['f3',s.p],['f4',s.f],['f6',s.u]].forEach(a=>tween($(a[0]),a[1],cr));tween($('f5'),s.c,inr);$('ft').textContent=s.x;[['b1',s.r],['b2',s.e],['b0',s.y[2]]].forEach(a=>$(a[0]).style.width=a[1]/26.89*100+'%');
+{t:'Primary financial model',r:19.2789,e:6.42,p:32.8211,f:38,u:27.9876,c:5077,b:3620,y:[-14.3946,-7.2383,3.4616],x:'The forecast used for planning, at a provisional 18% GST.',n:'Break-even is the average number of customers needed during Year 3. The forecast average is 4,529, which leaves about 20% of room.'},
+{t:'Optional growth case',r:26.8922,e:10.1379,p:36.3944,f:40,u:28.7220,c:8451,y:[-14.3946,-8.1509,6.5129],x:'An untested target, not the forecast. It needs more outlets to bring 22.5% more buyers, and 0.5% of premium smokers of 5 to 9 a day to buy each year.',n:'Break-even customers are worked out for the primary model only.'}];
+$('yrs').innerHTML=[1,2,3].map(y=>`<div><i></i><b></b><span>Year ${y}</span></div>`).join('');const yd=all('#yrs div');
+const scen=i=>{const s=S[i];$('pmT').textContent=s.t;$('fn').textContent=s.n;$('f7').textContent=s.b?inr(s.b):'–';[['f1',s.r],['f2',s.e],['f0',s.y[2]],['f3',s.p],['f4',s.f],['f6',s.u]].forEach(a=>tween($(a[0]),a[1],cr));tween($('f5'),s.c,inr);$('ft').textContent=s.x;[['b1',s.r],['b2',s.e],['b0',s.y[2]]].forEach(a=>$(a[0]).style.width=a[1]/26.89*100+'%');
   yd.forEach((d,k)=>{const v=s.y[k],h=Math.abs(v)*3.9,b=d.children;b[0].style.cssText=`top:${v<0?32:32-h}%;height:${h}%;background:${v<0?'var(--ink)':'var(--o)'}`;b[1].style.top=v<0?`calc(${32+h}% + 6px)`:`calc(${32-h}% - 1.25em)`;tween(b[1],v,x=>sg(x)+Math.abs(x).toFixed(1))})};
-sb.forEach((b,i)=>b.addEventListener('click',()=>scen(i)));scen(0);
+$('gr').addEventListener('change',e=>scen(+e.target.checked));$('gr').checked=false;scen(0);
 
-/* Stress test: Year 3 net profit from the model. Key = GST 40, 60% stay, 10% fewer buyers, 10% less use */
-const T={"0000":3.4616,"0001":1.7152,"0010":1.8999,"0011":.3281,"0100":2.3871,"0101":.7495,"0110":.9328,"0111":-.541,"1000":.4321,"1001":-1.017,"1010":-.8267,"1011":-2.1309,"1100":-.4571,"1101":-1.8159,"1110":-1.627,"1111":-2.8499};
+/* Stress test: Year 3 net profit from the primary model. Key = 60% stay, 10% fewer buyers, 10% less use */
+const T={"000":3.4616,"001":1.7152,"010":1.8999,"011":.3281,"100":2.3871,"101":.7495,"110":.9328,"111":-.541};
 const sx=all('[data-s]').sort((a,b)=>a.dataset.s-b.dataset.s);
-const stress=()=>{const v=T[sx.map(b=>+b.checked).join('')],c=sx.filter(b=>b.checked).length,o=c-sx[0].checked,z=46.15,w=Math.abs(v)/6.5*100;$('stN').classList.toggle('neg',v<0);tween($('stN'),v,cr,450);
-  $('stB').style.cssText=`width:${w}%;left:${v<0?z-w:z}%;background:${v<0?'var(--ink)':'var(--o)'}`;$('stT').textContent=!c?'Year 3 net profit in the base case at 18% GST. No changes applied.':`Base case at ${sx[0].checked?40:18}% GST${o?`, with ${o} other change${o>1?'s':''}`:''}. `+(v<0?'Year 3 makes a loss.':v<1?'Still profitable in Year 3, with almost no room left.':'Still profitable in Year 3.')};
+const stress=()=>{const v=T[sx.map(b=>+b.checked).join('')],c=sx.filter(b=>b.checked).length,z=46.15,w=Math.abs(v)/6.5*100;$('stN').classList.toggle('neg',v<0);tween($('stN'),v,cr,450);
+  $('stB').style.cssText=`width:${w}%;left:${v<0?z-w:z}%;background:${v<0?'var(--ink)':'var(--o)'}`;$('stT').textContent=!c?'Year 3 net profit in the primary model. No changes applied.':`Primary model with ${c} change${c>1?'s':''}. `+(v<0?'Year 3 makes a loss.':v<1?'Still profitable in Year 3, with almost no room left.':'Still profitable in Year 3.')};
 sx.forEach(b=>b.addEventListener('change',stress));stress();
 
 /* 7 Roadmap: active customers at each month end, base forecast */
 const C=[0,0,0,76,149,220,289,355,418,556,764,1042,1309,1567,1816,2057,2289,2512,2728,2936,3137,3331,3518,3698,3872,4040,4201,4332,4459,4580,4698,4811,4920,5001,5052,5077];
 /* Net cash used by each month end, ₹ crore, from the workbook */
 const U=[1.5444,2.5889,3.6333,9.7801,10.404,11.0057,11.586,12.1458,12.6856,20.3484,23.512,26.6717,28.6201,29.9877,31.2773,31.5752,31.8006,31.956,32.0439,32.0667,32.2156,32.3155,32.3498,32.321,32.8211,32.6622,32.4447,32.1407,31.7855,31.3863,30.9447,30.462,29.9397,29.3492,28.6952,27.9876];
-const G=[{a:1,b:3,t:'Research',d:'Customer research, retailer and distributor interviews, and a written tax opinion.'},{a:4,b:9,t:'Two-metro pilot',d:'Test buying, refill behaviour, distribution and age checks with real customers.'},{a:10,b:12,t:'Launch',f:'Commercial launch',d:'Open all eight metros by Month 12.'},{a:13,b:24,t:'Consolidation',d:'Follow retention, check whether more outlets bring more buyers, and test prices.'},{a:25,b:36,t:'Profitability',d:'Target 5,077 active customers and ₹3.5 crore of Year 3 net profit in the base case at 18% GST.'}];
+const G=[{a:1,b:3,t:'Research',d:'Customer research, retailer and distributor interviews, and a written tax opinion.'},{a:4,b:9,t:'Two-metro pilot',d:'Test buying, refill behaviour, distribution and age checks with real customers.'},{a:10,b:12,t:'Launch',f:'Commercial launch',d:'Open all eight metros by Month 12.'},{a:13,b:24,t:'Consolidation',d:'Follow retention, check whether more outlets bring more buyers, and test prices.'},{a:25,b:36,t:'Profitability',d:'Target 5,077 active customers and ₹3.5 crore of Year 3 net profit in the primary model.'}];
 $('stg').innerHTML=G.map(g=>`<button><span><q>Months </q>${g.a}–${g.b}</span><b>${g.t}</b></button>`).join('');$('bars').innerHTML=C.map(c=>`<i style="--h:${Math.max(.7,c/50.77)}%"></i>`).join('');
 const gb=all('#stg button'),bi=all('#bars i'),gl=all('#gates li'),mon=$('mon');let timer=0;
 const month=m=>{mon.value=m;fill(mon);mon.setAttribute('aria-valuetext','Month '+m);const s=G.findIndex(g=>m<=g.b);bi.forEach((b,i)=>b.classList.toggle('on',i<m));press(gb,s);gl.forEach(l=>l.classList.toggle('on',+l.firstElementChild.dataset.m===m));
@@ -115,7 +111,7 @@ mon.addEventListener('input',()=>{stop();month(+mon.value)});gb.forEach((b,i)=>b
 const D=[{l:'Target smokers buying, a year',mn:.8,mx:2,s:.1,v:1.5,lo:1.2,hi:1.5,f:v=>v.toFixed(1)+'%'},{l:'Still buying after three months',mn:75,mx:98,s:1,v:87,lo:84,hi:90,f:v=>v+'%'},{l:'Cartridges used a day',mn:.36,mx:.8,s:.02,v:.6,lo:.48,hi:.6,f:v=>v.toFixed(2)}];
 $('sims').innerHTML=D.map((d,i)=>{const p=x=>(x-d.mn)/(d.mx-d.mn);return `<label><span>${d.l}</span><output id="so${i}"></output><input type="range" id="si${i}" min="${d.mn}" max="${d.mx}" step="${d.s}" value="${d.v}"></label><div class="zn"><span style="flex:${p(d.lo)}">Stop</span><span style="flex:${p(d.hi)-p(d.lo)}">Retest</span><span style="flex:${1-p(d.hi)}">Scale, ${d.f(d.hi)}+</span></div>`}).join('');
 const sim=()=>{const st=D.map((d,i)=>{const v=+$('si'+i).value;$('so'+i).textContent=d.f(v);return v<d.lo-1e-6?0:v<d.hi-1e-6?1:2});
-  const [c,h,t]=!$('k1').checked?['no','Stop','No launch while age checks are failing, whatever the sales result.']:st.includes(0)?['no','Stop','One result is below the level where the base case makes a Year 3 profit. The ₹24 crore is not released.']:!$('k2').checked?['','Wait','No commercial money is released until the GST rate is confirmed in writing.']:st.includes(1)?['','Retest','The result is in between. Run one more three-month test, then decide.']:['go2','Scale','Every result meets the plan. Release ₹24 crore and launch in eight metros.'];
+  const [c,h,t]=!$('k1').checked?['no','Stop','No launch while age checks are failing, whatever the sales result.']:st.includes(0)?['no','Stop','One result is below the level where the primary model makes a Year 3 profit. The ₹24 crore is not released.']:!$('k2').checked?['','Wait','No commercial money is released until the GST classification is confirmed in writing.']:st.includes(1)?['','Retest','The result is in between. Run one more three-month test, then decide.']:['go2','Scale','Every result meets the plan. Release ₹24 crore and launch in eight metros.'];
   $('out').className='verdict '+c;$('out').firstElementChild.textContent=h;$('out').lastElementChild.textContent=t};
 D.forEach((d,i)=>onRange('si'+i,sim));['k1','k2'].forEach(k=>$(k).addEventListener('change',sim));sim();all('input[type=range]').forEach(fill);
 
