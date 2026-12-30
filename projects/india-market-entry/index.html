@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>India Market Entry Strategy | Paras Sharma</title>
-<meta name="description" content="An interactive consulting case study on entering the Indian market: market sizing, entry model, unit economics, financial scenarios and a staged investment plan.">
+<meta name="description" content="An interactive consulting case study on entering the Indian market: market sizing, entry model, unit economics, a financial model and a staged investment plan.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="India Market Entry Strategy">
 <meta property="og:description" content="An interactive consulting case study by Paras Sharma.">
@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%23fff'/%3E%3Cpath d='M4 26h7V16h9V6h8' fill='none' stroke='%23D95F24' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#overview">Skip to the overview</a>
@@ -50,7 +50,7 @@
 <li style="--b:95%;--n:5%"><div class="col"><b class="fig">₹2 crore</b><i class="n3"></i><i class="old"></i></div><h4>Stage 3</h4><p>Extra growth funding, conditional on validation</p></li></ol>
 <div class="use"><p><b>Released is not the same as spent.</b> If the pilot fails, the client stops at Month 9. The model expects about ₹12.7 crore of the ₹14 crore to be used by then, after pilot sales and with GST credits on time.</p><div class="meter" role="img" aria-label="₹12.7 crore expected use out of ₹14 crore released"><i style="width:90.6%"></i></div><p class="mk"><span>₹12.7 crore expected use</span><span>₹14 crore released</span></p></div>
 </div>
-<div class="go rv"><h3>Conditional Go</h3><p>Release ₹14 crore for the pilot. Release ₹24 crore only if it proves demand, repeat purchases and age checks, with the GST rate confirmed in writing.</p></div>
+<div class="go rv"><h3>Conditional Go</h3><p>Release ₹14 crore for the pilot. Release ₹24 crore only if it proves demand, repeat purchases and age checks, and the GST classification is confirmed in writing.</p></div>
 </div></section>
 
 <!-- 3 Market -->
@@ -82,7 +82,7 @@
 <tr><th scope="row">Age-verification oversight</th><td><i></i>People paid on sales</td><td><i class="c"></i>Client’s own officers</td></tr>
 <tr><th scope="row">Customer and refill data</th><td><i></i>Held by the distributor</td><td><i class="c"></i>Owned by the client</td></tr>
 <tr><th scope="row">India team and margin</th><td>3 people, 20% margin</td><td>12 people, 10% margin</td></tr>
-<tr class="pr"><th scope="row">Year 3 net profit, projected<span class="seg" id="cg" role="group" aria-label="GST rate"><button aria-pressed="true">18% GST</button><button aria-pressed="false">40% GST</button></span></th><td><b class="fig" id="p0">₹4.7 crore</b></td><td><b class="fig" id="p1">₹3.5 crore</b></td></tr>
+<tr class="pr"><th scope="row">Year 3 net profit, projected</th><td><b class="fig" id="p0">₹4.7 crore</b></td><td><b class="fig" id="p1">₹3.5 crore</b></td></tr>
 </tbody></table>
 <p class="lg"><i class="c"></i>Client controls <i></i>Distributor controls</p>
 </div>
@@ -98,7 +98,7 @@
 <h2 class="rv">Build the business around repeat purchases</h2>
 <div class="eco rv">
 <div><h3>Starter bundle, bought once</h3><b class="fig">₹2,999</b><p class="out"><b>−₹1,145</b>approximate loss on each</p></div>
-<div><h3>Refill pack, bought again</h3><b class="fig">₹1,200</b><p class="out"><b class="or">+₹682.37</b>contribution on each, at 18% GST</p></div>
+<div><h3>Refill pack, bought again</h3><b class="fig">₹1,200</b><p class="out"><b class="or">+₹682.37</b>contribution on each, at a provisional 18% GST</p></div>
 <div><h3>One active customer, a year</h3><b class="fig or">₹36,860</b><p class="out"><b>54.75 × ₹682.37 − ₹500</b>packs a year, times contribution on each, less yearly reminders and rewards</p></div>
 </div>
 <figure class="scale rv"><figcaption>One loss against a year of refills, drawn to the same scale</figcaption>
@@ -115,22 +115,29 @@
 
 <!-- 6 Financials -->
 <section id="financials" class="sec pale"><div class="in">
-<h2 class="rv">Profitability is possible, but tax classification changes the economics</h2>
-<div class="scen rv" id="scen" role="group" aria-label="Choose a scenario"></div>
+<h2 class="rv">The forecast turns profitable in Year 3, if customers keep buying refills</h2>
+<div class="pm rv"><div><h3 id="pmT">Primary financial model</h3><p id="ft" aria-live="polite"></p></div><label class="sw"><input type="checkbox" id="gr"><i></i>Show the optional growth case</label></div>
 <div class="dash rv">
 <dl class="top"><div><dt>Year 3 revenue</dt><dd id="f1">₹19.3 crore</dd><i id="b1"></i></div><div><dt>Year 3 EBITDA</dt><dd id="f2">₹6.4 crore</dd><i id="b2"></i></div><div><dt>Year 3 net profit</dt><dd id="f0" class="or">₹3.5 crore</dd><i id="b0"></i></div></dl>
 <figure><figcaption>Net profit by year, ₹ crore</figcaption><div class="yrs" id="yrs"></div></figure>
-<dl class="low"><div><dt>Planned funding</dt><dd id="f4">₹38.0 crore</dd></div><div><dt>Peak funding requirement</dt><dd id="f3">₹32.8 crore</dd></div><div><dt>Still to recover at Month 36</dt><dd id="f6">₹28.0 crore</dd></div><div><dt>Customers at Month 36</dt><dd id="f5">5,077</dd></div></dl>
-<p id="ft" aria-live="polite"></p>
+<dl class="low"><div><dt>Planned funding</dt><dd id="f4">₹38.0 crore</dd></div><div><dt>Peak funding requirement</dt><dd id="f3">₹32.8 crore</dd></div><div><dt>Still to recover at Month 36</dt><dd id="f6">₹28.0 crore</dd></div><div><dt>Customers at Month 36</dt><dd id="f5">5,077</dd></div><div><dt>Break-even customers, Year 3 average</dt><dd id="f7">3,620</dd></div></dl>
+<p class="note" id="fn"></p>
 </div>
-<p class="say rv">A profitable Year 3 is not payback. In the base case, about ₹28 crore is still to be recovered at Month 36.</p>
-<div class="stress rv"><div><h3>Stress-test the base case</h3><p>This is a separate test. It always starts from the base case at 18% GST, whichever scenario is selected above. Switch on one or more changes.</p>
+<p class="say rv">A profitable Year 3 is not payback. In the primary model, about ₹28 crore is still to be recovered at Month 36.</p>
+<div class="stress rv"><div><h3>Stress-test the primary model</h3><p>This always starts from the primary model, even when the growth case is showing above. Switch on one or more changes.</p>
 <label class="sw"><input type="checkbox" data-s="1"><i></i>60% of customers stay a year, not 65%</label>
 <label class="sw"><input type="checkbox" data-s="2"><i></i>10% fewer people buy</label>
-<label class="sw"><input type="checkbox" data-s="3"><i></i>Each customer uses 10% less</label>
-<label class="sw"><input type="checkbox" data-s="0"><i></i>GST is 40%, not 18%</label></div>
+<label class="sw"><input type="checkbox" data-s="3"><i></i>Each customer uses 10% less</label></div>
 <div><b class="fig big" id="stN">₹3.5 crore</b><p id="stT" aria-live="polite"></p><div class="zero" aria-hidden="true"><i id="stB"></i><u></u></div><div class="zl" aria-hidden="true"><span>Loss</span><span>Break-even</span><span>Profit</span></div></div></div>
-<p class="note">All figures are model forecasts. The 18% rate depends on what is inside the cartridge.</p>
+<div class="sens rv" id="gst"><div><h3>GST Classification Risk – Financial Sensitivity</h3>
+<p>The primary model uses a provisional 18% GST rate for planning. The final rate depends on what the cartridge contains and how it is classified. A change could materially affect refill contribution, profit and funding, so written tax classification confirmation is a condition before major investment.</p></div>
+<div><table><thead><tr><th scope="col">Metric</th><th scope="col">Primary assumption</th><th scope="col">Alternative GST scenario</th></tr></thead><tbody>
+<tr><th scope="row">GST rate</th><td>18%, provisional</td><td>40%</td></tr>
+<tr><th scope="row">Refill contribution, a pack</th><td>₹682.37</td><td>₹565.71</td></tr>
+<tr><th scope="row">Year 3 net profit</th><td>₹3.5 crore</td><td>₹0.4 crore</td></tr>
+<tr><th scope="row">Peak funding requirement</th><td>₹32.8 crore</td><td>₹34.3 crore</td></tr></tbody></table>
+<p class="note">Same customers, prices and other costs in both columns. At 40%, any one of the three changes in the stress test would turn Year 3 into a loss. Basis for 18%: the <a href="https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20(RATE)%20-1759486719.pdf" target="_blank" rel="noopener">government rate notification</a> lists nicotine products inhaled without burning at 18%. Products that contain tobacco, or tobacco or nicotine substitutes, have been at 40% since 1 February 2026.</p></div></div>
+<p class="note">All figures are model forecasts.</p>
 </div></section>
 
 <!-- 7 Roadmap -->
@@ -149,7 +156,7 @@
 <p class="note">Funding released is money made available. Net spend is costs less money received from sales, so it falls once the business earns more than it costs. The timeline shows the base plan, without the optional ₹2 crore.</p></div></div>
 <ol class="gates rv" id="gates" aria-label="Decision gates">
 <li><button data-m="3"><span>Month 3</span>Start the pilot</button><p>The first decision, once research is in.</p><b>No new funding</b><small>Total released stays ₹14 crore</small><details><summary>Conditions</summary><p>Real interest at the proposed prices, a distributor who accepts age checks and data sharing, and a written tax opinion.</p></details></li>
-<li><button data-m="9"><span>Month 9</span>Launch in eight metros</button><p>The main decision, on real pilot results.</p><b>New release: ₹24 crore</b><small>From Month 10. Total becomes ₹38 crore</small><details><summary>Conditions</summary><p>Buying, repeat purchase and use reach the plan levels, and age checks work.</p></details></li>
+<li><button data-m="9"><span>Month 9</span>Launch in eight metros</button><p>The main decision, on real pilot results.</p><b>New release: ₹24 crore</b><small>From Month 10. Total becomes ₹38 crore</small><details><summary>Conditions</summary><p>Buying, repeat purchase and use reach the plan levels, age checks work, and the GST classification is confirmed in writing.</p></details></li>
 <li><button data-m="12"><span>Month 12</span>Consider the growth plan</button><p>Only if early launch results support it.</p><b>New release: ₹2 crore, optional</b><small>Growth plan only. Total would be ₹40 crore</small><details><summary>Conditions</summary><p>More outlets bring more buyers, and lighter smokers also buy.</p></details></li>
 <li><button data-m="24"><span>Month 24</span>Consider the refill price increase</button><p>Only if customers are staying.</p><b>No new funding</b><small>Pack price from ₹1,200 to ₹1,260</small><details><summary>Conditions</summary><p>At least 65% of customers stay a year, and price tests lose 3% of volume or less.</p></details></li></ol>
 </div></section>
@@ -157,9 +164,10 @@
 <!-- 8 Recommendation -->
 <section id="recommendation" class="sec last"><div class="in">
 <h2 class="rv">Conditional Go</h2>
-<ol class="cond rv"><li><h3>Validate customer demand</h3><p>In two metros, at the proposed prices, before any wider launch.</p></li><li><h3>Obtain written GST classification confirmation</h3><p>At 40% GST, Year 3 net profit would fall to about ₹0.4 crore.</p></li><li><h3>Demonstrate repeat refill purchases and reliable age verification</h3><p>The two largest risks are customers returning to cigarettes and sales to minors. Outlets that fail two age checks are dropped.</p></li></ol>
+<p class="lead rv">Release funding in stages, as each condition is met.</p>
+<ol class="cond rv"><li><h3>Validate customer demand</h3><p>In two metros, at the proposed prices, before any wider launch.</p></li><li><h3>Demonstrate repeat refill purchases and reliable age verification</h3><p>Refills must pay back the cost of winning each customer. The two largest risks are customers returning to cigarettes and sales to minors. Outlets that fail two age checks are dropped.</p></li><li><h3>Obtain written GST classification confirmation</h3><p>The forecast uses a provisional 18% rate. The classification must be confirmed before the ₹24 crore is released.</p></li></ol>
 <div class="sim rv"><div><h3>Test the ₹24 crore decision</h3><p>Set a possible Month 9 result. The levels are the project’s own targets, not industry standards.</p><div id="sims"></div>
-<label class="sw"><input type="checkbox" id="k1" checked><i></i>Age checks are working</label><label class="sw"><input type="checkbox" id="k2" checked><i></i>GST rate is confirmed in writing</label></div>
+<label class="sw"><input type="checkbox" id="k1" checked><i></i>Age checks are working</label><label class="sw"><input type="checkbox" id="k2" checked><i></i>GST classification is confirmed in writing</label></div>
 <div class="verdict" id="out" aria-live="polite"><b></b><p></p></div></div>
 <div class="end rv"><p>The opportunity is worth testing, but the investment should follow evidence, not assumptions.</p></div>
 </div></section>
@@ -167,7 +175,7 @@
 
 <footer><div class="in"><p><b>Paras Sharma</b><br>PGPM, Great Lakes Institute of Management<br><a href="../../index.html">All projects</a></p>
 <p class="note">Academic case study. The case assumes e-cigarettes may be sold in India. Figures are forecasts and proposals from the team’s financial model. This page does not promote any product.</p>
-<p class="note">Sources: UNFPA 2025; GATS-2 India 2016–17; ICICI Direct and Sahi, 2026 cigarette prices; GST Notification 9/2025.</p></div></footer>
-<script src="assets/script.js"></script>
+<p class="note">Sources: UNFPA 2025; GATS-2 India 2016–17; ICICI Direct and Sahi, 2026 cigarette prices; GST Notification 9/2025, amended by 19/2025.</p></div></footer>
+<script src="assets/script.js?v=2"></script>
 </body>
 </html>

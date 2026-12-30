@@ -9,9 +9,10 @@ This is an academic case. It assumes e-cigarettes may be sold in India. All figu
 ## What you can try
 
 - Move two market assumptions and watch the whole funnel change.
-- Compare the two entry models at 18% and 40% GST.
+- Compare the two entry models.
 - See how many refill packs it takes to earn back the cost of a customer.
-- Switch the financial forecast between three scenarios, and stress-test the base case.
+- See the primary financial model, show the optional growth case, and stress-test the primary model.
+- Check a small sensitivity table for the GST classification risk.
 - Play the 36-month plan and see funding released against expected spend.
 - Set a possible pilot result and see the decision it leads to.
 
@@ -33,12 +34,12 @@ The figures in `assets/script.js` were copied from the project's Excel model. Th
 | --- | --- |
 | `M` | Market funnel |
 | `E` | Year 3 net profit of the two entry models |
-| `S` | The three financial scenarios |
-| `T` | All 16 stress-test results |
+| `S` | The primary financial model and the optional growth case |
+| `T` | All 8 stress-test results |
 | `C` and `U` | Customers and net cash used, month by month |
 
-Some figures are also written in the text of `index.html`, so check both files.
+Some figures are also written in the text of `index.html`, including the GST sensitivity table, so check both files.
 
 ## Sources
 
-UNFPA 2025; GATS-2 India 2016–17; ICICI Direct and Sahi, 2026 cigarette prices; GST Notification 9/2025.
+UNFPA 2025; GATS-2 India 2016–17; ICICI Direct and Sahi, 2026 cigarette prices; GST Notification 9/2025, amended by 19/2025.
