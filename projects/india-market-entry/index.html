@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India Market Entry Strategy | Paras Sharma</title>
+<meta name="description" content="An interactive consulting case study on entering the Indian market: market sizing, entry model, unit economics, financial scenarios and a staged investment plan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="India Market Entry Strategy">
+<meta property="og:description" content="An interactive consulting case study by Paras Sharma.">
+<meta property="og:url" content="https://parassharma09.github.io/paras-sharma-portfolio/projects/india-market-entry/">
+<meta property="og:image" content="https://parassharma09.github.io/paras-sharma-portfolio/projects/india-market-entry/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%23fff'/%3E%3Cpath d='M4 26h7V16h9V6h8' fill='none' stroke='%23D95F24' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#overview">Skip to the overview</a>
+
+<header id="bar" inert><div class="in">
+<a class="home" href="#cover">India Market Entry Strategy</a>
+<nav id="nav" aria-label="Sections"><ul>
+<li><a href="#overview">Overview</a></li><li><a href="#market">Market</a></li><li><a href="#strategy">Strategy</a></li><li><a href="#economics">Economics</a></li><li><a href="#financials">Financials</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#recommendation">Recommendation</a></li><li><a class="up" href="../../index.html">All projects</a></li>
+</ul></nav>
+<div class="step"><button id="prev" aria-label="Previous section"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6"/></svg></button><button id="next" aria-label="Next section"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></div>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main>
+<!-- 1 Cover -->
+<section id="cover">
+<h1><span><i>India Market</i></span> <span><i>Entry Strategy</i></span></h1>
+<div class="by"><a class="thread" href="#overview" aria-label="Go to the executive overview"></a><p>Paras Sharma</p></div>
+</section>
+
+<!-- 2 Executive overview -->
+<section id="overview" class="sec"><div class="in">
+<h2 class="rv">Start with two metros. Commit the rest only on evidence.</h2>
+<div class="ans rv">
+<div><h3>Business problem</h3><p>A US-based e-cigarette manufacturer has its own product and factory. Growth at home has stalled after regulatory action on underage use. It wants a viable business in India, with net profit within three years.</p></div>
+<div><h3>Market opportunity</h3><b class="fig">0.25 million</b><p>Adults in eight metros who already smoke premium brands, 10 or more a day. They are the first target group.</p></div>
+<div><h3>Proposed strategy</h3><b class="fig">2 metros, then 8</b><p>A distributor gives reach. A small India team keeps control of price, age checks and refill data.</p></div>
+</div>
+<div class="inv rv">
+<div><h3>Investment required</h3><b class="fig">₹38 crore</b><p>Planned funding over 36 months, released in stages. A proposal, not an approved budget.</p></div>
+<ol class="stairs">
+<li style="--b:0%;--n:35%"><div class="col"><b class="fig">₹14 crore</b><i class="n1"></i></div><h4>Stage 1</h4><p>Research and two-metro pilot</p></li>
+<li style="--b:35%;--n:60%"><div class="col"><b class="fig">₹24 crore</b><i class="n2"></i><i class="old"></i></div><h4>Stage 2</h4><p>Released only after the pilot meets its conditions</p></li>
+<li style="--b:95%;--n:5%"><div class="col"><b class="fig">₹2 crore</b><i class="n3"></i><i class="old"></i></div><h4>Stage 3</h4><p>Extra growth funding, conditional on validation</p></li></ol>
+<div class="use"><p><b>Released is not the same as spent.</b> If the pilot fails, the client stops at Month 9. The model expects about ₹12.7 crore of the ₹14 crore to be used by then, after pilot sales and with GST credits on time.</p><div class="meter" role="img" aria-label="₹12.7 crore expected use out of ₹14 crore released"><i style="width:90.6%"></i></div><p class="mk"><span>₹12.7 crore expected use</span><span>₹14 crore released</span></p></div>
+</div>
+<div class="go rv"><h3>Conditional Go</h3><p>Release ₹14 crore for the pilot. Release ₹24 crore only if it proves demand, repeat purchases and age checks, with the GST rate confirmed in writing.</p></div>
+</div></section>
+
+<!-- 3 Market -->
+<section id="market" class="sec"><div class="in">
+<h2 class="rv">A large market, but a narrow initial target</h2>
+<p class="lead rv">Each dot is 44,500 adult smokers. Select a step to see who remains.</p>
+<div class="fun">
+<div class="dots"><canvas id="dots" role="img" aria-label="One thousand dots that thin out at each step of the market sizing"></canvas></div>
+<div><ol id="rows"></ol></div>
+</div>
+<div class="what rv">
+<div><h3>Two team assumptions, not published statistics</h3><p>No published source was found, so the market size is an estimate. Move them to test it.</p></div>
+<div><label><span>Smokers who buy premium brands</span><output id="o1">15%</output><input type="range" id="a1" min="8" max="22" value="15"></label>
+<label><span>Living in the eight metros</span><output id="o2">30%</output><input type="range" id="a2" min="15" max="45" value="30"></label></div>
+<div class="res"><b class="fig" id="sam">247,841</b><p id="samNote" aria-live="polite">people in the serviceable market</p><p class="cu"><b id="cuN">5,077</b> <span id="cuT">forecast customers at Month 36</span></p><button id="aReset" class="txt" hidden>Reset to base case</button></div>
+</div>
+<p class="note">GATS-2, the main smoking survey, dates from 2016–17. Its national share of heavy smokers is used as a proxy for premium buyers.</p>
+</div></section>
+
+<!-- 4 Strategy -->
+<section id="strategy" class="sec"><div class="in">
+<h2 class="rv">A lean hybrid model balances reach with control</h2>
+<div class="cmpr rv" id="cmpr">
+<table><caption class="vh">Distributor-only compared with the lean hybrid model</caption>
+<thead><tr><td></td><th scope="col"><button data-r="0" aria-pressed="false">Distributor-only</button></th><th scope="col"><button data-r="1" aria-pressed="true">Lean hybrid<small>Recommended</small></button></th></tr></thead>
+<tbody>
+<tr><th scope="row">Distribution</th><td><i></i>Distributor’s outlets</td><td><i></i>Same distributor, same outlets</td></tr>
+<tr><th scope="row">Price and brand control</th><td><i></i>Weak, by contract only</td><td><i class="c"></i>Client sets price and standards</td></tr>
+<tr><th scope="row">Age-verification oversight</th><td><i></i>People paid on sales</td><td><i class="c"></i>Client’s own officers</td></tr>
+<tr><th scope="row">Customer and refill data</th><td><i></i>Held by the distributor</td><td><i class="c"></i>Owned by the client</td></tr>
+<tr><th scope="row">India team and margin</th><td>3 people, 20% margin</td><td>12 people, 10% margin</td></tr>
+<tr class="pr"><th scope="row">Year 3 net profit, projected<span class="seg" id="cg" role="group" aria-label="GST rate"><button aria-pressed="true">18% GST</button><button aria-pressed="false">40% GST</button></span></th><td><b class="fig" id="p0">₹4.7 crore</b></td><td><b class="fig" id="p1">₹3.5 crore</b></td></tr>
+</tbody></table>
+<p class="lg"><i class="c"></i>Client controls <i></i>Distributor controls</p>
+</div>
+<p class="say rv" id="why" aria-live="polite"></p>
+<div class="riv rv"><div><h3>The real competitor is the smoking habit</h3>
+<dl class="price"><div><dt>One cartridge, proposed</dt><dd>₹300</dd><i style="--w:62.5%"></i></div><div><dt>20 premium cigarettes</dt><dd>₹428–480</dd><i class="c" style="--w:100%"><u style="left:89.2%"></u></i></div></dl>
+<p class="note">The model treats one cartridge as 20 cigarettes. A lower price does not prove that smokers will switch.</p></div>
+<dl class="who"><div><dt>Premium cigarettes</dt><dd>Main substitute. Offer a clear saving and an easy first trial.</dd></div><div><dt>Unbranded imported devices</dt><dd>Direct competitor. Win on warranty, trust and refill supply, not on price.</dd></div><div><dt>Large tobacco companies</dt><dd>Possible entrants. Earn repeat customers before they arrive.</dd></div></dl></div>
+</div></section>
+
+<!-- 5 Economics -->
+<section id="economics" class="sec"><div class="in">
+<h2 class="rv">Build the business around repeat purchases</h2>
+<div class="eco rv">
+<div><h3>Starter bundle, bought once</h3><b class="fig">₹2,999</b><p class="out"><b>−₹1,145</b>approximate loss on each</p></div>
+<div><h3>Refill pack, bought again</h3><b class="fig">₹1,200</b><p class="out"><b class="or">+₹682</b>contribution on each, at 18% GST</p></div>
+<div><h3>One active customer, a year</h3><b class="fig or">₹36,900</b><p class="out"><b>About 55 packs</b>at ₹682 each, less ₹500 a year for reminders and rewards</p></div>
+</div>
+<figure class="scale rv"><figcaption>One loss against a year of refills, drawn to the same scale</figcaption>
+<div><i class="ls"></i><span>Bundle loss, once</span></div><div><i class="yr"></i><span>About 55 refill packs, each a segment</span></div></figure>
+<div class="pay rv">
+<div><h3>Customer payback</h3>
+<p class="bal"><b class="fig big" id="balN">−₹1,145</b><span id="balT" aria-live="polite">after the starter bundle</span></p>
+<label class="sw"><input type="checkbox" id="mk"><i></i>Include about ₹3,000 of marketing per buyer</label></div>
+<div><div class="packs" id="packs" aria-hidden="true"></div>
+<label class="sl"><span>Refill packs bought</span><output id="pkO">0</output><input type="range" id="pk" min="0" max="12" value="2"></label></div>
+</div>
+<dl class="ps rv"><div><dt>Product</dt><dd>Quality tested, with a one-year warranty and a seal and code on every pack.</dd></div><div><dt>Price</dt><dd>Low first step, fair refills. All prices are proposals.</dd></div><div><dt>Place</dt><dd>100 premium outlets in each metro. An empty shelf sends customers back to cigarettes.</dd></div><div><dt>Promotion</dt><dd>Adults who already smoke only. No youth themes and no health claims.</dd></div></dl>
+</div></section>
+
+<!-- 6 Financials -->
+<section id="financials" class="sec pale"><div class="in">
+<h2 class="rv">Profitability is possible, but tax classification changes the economics</h2>
+<div class="scen rv" id="scen" role="group" aria-label="Choose a scenario"></div>
+<div class="dash rv">
+<dl class="top"><div><dt>Year 3 revenue</dt><dd id="f1">₹19.3 crore</dd><i id="b1"></i></div><div><dt>Year 3 EBITDA</dt><dd id="f2">₹6.4 crore</dd><i id="b2"></i></div><div><dt>Year 3 net profit</dt><dd id="f0" class="or">₹3.5 crore</dd><i id="b0"></i></div></dl>
+<figure><figcaption>Net profit by year, ₹ crore</figcaption><div class="yrs" id="yrs"></div></figure>
+<dl class="low"><div><dt>Planned funding</dt><dd id="f4">₹38.0 crore</dd></div><div><dt>Peak funding requirement</dt><dd id="f3">₹32.8 crore</dd></div><div><dt>Still to recover at Month 36</dt><dd id="f6">₹28.0 crore</dd></div><div><dt>Customers at Month 36</dt><dd id="f5">5,077</dd></div></dl>
+<p id="ft" aria-live="polite"></p>
+</div>
+<p class="say rv">A profitable Year 3 is not payback. In the base case, about ₹28 crore is still to be recovered at Month 36.</p>
+<div class="stress rv"><div><h3>Stress-test the base case</h3><p>Starts at ₹3.5 crore, with 18% GST. It does not change with the scenario above.</p>
+<label class="sw"><input type="checkbox" data-s="1"><i></i>60% of customers stay a year, not 65%</label>
+<label class="sw"><input type="checkbox" data-s="2"><i></i>10% fewer people buy</label>
+<label class="sw"><input type="checkbox" data-s="3"><i></i>Each customer uses 10% less</label>
+<label class="sw"><input type="checkbox" data-s="0"><i></i>GST is 40%, not 18%</label></div>
+<div><b class="fig big" id="stN">₹3.5 crore</b><p id="stT" aria-live="polite"></p><div class="zero" aria-hidden="true"><i id="stB"></i><u></u></div><div class="zl" aria-hidden="true"><span>Loss</span><span>Break-even</span><span>Profit</span></div></div></div>
+<p class="note">All figures are model forecasts. The 18% rate depends on what is inside the cartridge.</p>
+</div></section>
+
+<!-- 7 Roadmap -->
+<section id="roadmap" class="sec"><div class="in">
+<h2 class="rv">Invest in stages, with evidence at every gate</h2>
+<p class="lead rv">Drag, press play, or select a stage or gate. This is a plan. The research and pilot have not been carried out.</p>
+<div class="rv"><div class="stg" id="stg" role="group" aria-label="Stages"></div>
+<div class="bars" id="bars" aria-hidden="true"></div>
+<div class="scrub"><input type="range" id="mon" min="1" max="36" value="4" aria-label="Month"></div>
+<div class="now"><button id="play" class="btn">Play</button>
+<div><span>Month</span><b class="fig" id="rM">4</b></div><div><span>Customers, forecast</span><b class="fig or" id="rC">76</b></div>
+<div class="rs"><h3 id="rS"></h3><p id="rL"></p></div></div>
+<div class="fund"><div class="ft2"><div><span>Total funding released so far</span><b class="fig" id="rF">₹14 crore</b></div><div><span>Expected net spend so far</span><b class="fig" id="rU">₹9.8 crore</b></div></div>
+<div><div class="fb" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><u id="rK"></u></div>
+<ol class="fl"><li class="on">Initial release<b>₹14 crore</b><small>From Month 1</small></li><li id="rA">Additional release<b>₹24 crore</b><small>From Month 10, if the pilot succeeds</small></li><li>Growth plan<b>₹2 crore</b><small>Optional</small></li></ol></div>
+<p class="note">Funding released is money made available. Net spend is costs less money received from sales, so it falls once the business earns more than it costs. The timeline shows the base plan, without the optional ₹2 crore.</p></div></div>
+<ol class="gates rv" id="gates" aria-label="Decision gates">
+<li><button data-m="3"><span>Month 3</span>Start the pilot</button><p>The first decision, once research is in.</p><b>No new funding</b><small>Total released stays ₹14 crore</small><details><summary>Conditions</summary><p>Real interest at the proposed prices, a distributor who accepts age checks and data sharing, and a written tax opinion.</p></details></li>
+<li><button data-m="9"><span>Month 9</span>Launch in eight metros</button><p>The main decision, on real pilot results.</p><b>New release: ₹24 crore</b><small>From Month 10. Total becomes ₹38 crore</small><details><summary>Conditions</summary><p>Buying, repeat purchase and use reach the plan levels, and age checks work.</p></details></li>
+<li><button data-m="12"><span>Month 12</span>Consider the growth plan</button><p>Only if early launch results support it.</p><b>New release: ₹2 crore, optional</b><small>Growth plan only. Total would be ₹40 crore</small><details><summary>Conditions</summary><p>More outlets bring more buyers, and lighter smokers also buy.</p></details></li>
+<li><button data-m="24"><span>Month 24</span>Consider the refill price increase</button><p>Only if customers are staying.</p><b>No new funding</b><small>Pack price from ₹1,200 to ₹1,260</small><details><summary>Conditions</summary><p>At least 65% of customers stay a year, and price tests lose 3% of volume or less.</p></details></li></ol>
+</div></section>
+
+<!-- 8 Recommendation -->
+<section id="recommendation" class="sec last"><div class="in">
+<h2 class="rv">Conditional Go</h2>
+<ol class="cond rv"><li><h3>Validate customer demand</h3><p>In two metros, at the proposed prices, before any wider launch.</p></li><li><h3>Obtain written GST classification confirmation</h3><p>At 40% GST, Year 3 net profit would fall to about ₹0.4 crore.</p></li><li><h3>Demonstrate repeat refill purchases and reliable age verification</h3><p>The two largest risks are customers returning to cigarettes and sales to minors. Outlets that fail two age checks are dropped.</p></li></ol>
+<div class="sim rv"><div><h3>Test the ₹24 crore decision</h3><p>Set a possible Month 9 result. The levels are the project’s own targets, not industry standards.</p><div id="sims"></div>
+<label class="sw"><input type="checkbox" id="k1" checked><i></i>Age checks are working</label><label class="sw"><input type="checkbox" id="k2" checked><i></i>GST rate is confirmed in writing</label></div>
+<div class="verdict" id="out" aria-live="polite"><b></b><p></p></div></div>
+<div class="end rv"><p>The opportunity is worth testing, but the investment should follow evidence, not assumptions.</p></div>
+</div></section>
+</main>
+
+<footer><div class="in"><p><b>Paras Sharma</b><br>PGPM, Great Lakes Institute of Management<br><a href="../../index.html">All projects</a></p>
+<p class="note">Academic case study. The case assumes e-cigarettes may be sold in India. Figures are forecasts and proposals from the team’s financial model. This page does not promote any product.</p>
+<p class="note">Sources: UNFPA 2025; GATS-2 India 2016–17; ICICI Direct and Sahi, 2026 cigarette prices; GST Notification 9/2025.</p></div></footer>
+<script src="assets/script.js"></script>
+</body>
+</html>
