@@ -9,7 +9,8 @@ This is an academic case. It assumes e-cigarettes may be sold in India. All figu
 ## What you can try
 
 - Move two market assumptions and watch the whole funnel change.
-- Compare the two entry models.
+- Open the five questions behind the decision and see how each was tested.
+- Change the weight given to control and see how five entry routes score, then compare the top two.
 - See how many refill packs it takes to earn back the cost of a customer.
 - See the primary financial model, show the optional growth case, and stress-test the primary model.
 - Check a small sensitivity table for the GST classification risk.
@@ -33,6 +34,7 @@ The figures in `assets/script.js` were copied from the project's Excel model. Th
 | List | Figures |
 | --- | --- |
 | `M` | Market funnel |
+| `RT` and `RW` | Scores and weights of the five entry routes |
 | `E` | Year 3 net profit of the two entry models |
 | `S` | The primary financial model and the optional growth case |
 | `T` | All 8 stress-test results |
