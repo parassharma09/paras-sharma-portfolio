@@ -65,6 +65,14 @@ const sam=()=>{
   $('aReset').hidden=own;if(!raf)raf=requestAnimationFrame(move)};
 onRange('a1',sam);onRange('a2',sam);$('aReset').addEventListener('click',()=>{$('a1').value=15;$('a2').value=30;fill($('a1'));fill($('a2'));sam();$('a1').focus()});sam();
 
+/* 4 Entry routes: scores 1 to 5 from the workbook. Order: low investment, control, then the other six criteria */
+const RW=[.1,.15,.1,.1,.1,.1],RT=[{t:'Lean hybrid',d:'Small own team plus a distributor',s:[4,4,4,4,3,4,4,3]},{t:'Distributor-only',d:'A local partner buys and resells',s:[5,2,5,4,5,3,3,4]},{t:'Joint venture',d:'A company shared with a local partner',s:[3,3,2,4,2,3,4,3]},{t:'Licensing',d:'A local firm sells the brand for a royalty',s:[5,1,3,3,4,2,3,2]},{t:'Own subsidiary',d:'The client builds everything itself',s:[1,5,1,2,2,2,4,3]}];
+$('rt').innerHTML=RT.map((r,i)=>`<li${i?'':' class="on"'}><span><b>${r.t}</b>${r.d}</span><em></em><i></i></li>`).join('');const re=all('#rt em'),ri=all('#rt i');
+const routes=()=>{const c=+$('cw').value,v=RT.map(r=>r.s[0]*(.35-c/100)+r.s[1]*c/100+RW.reduce((a,w,k)=>a+w*r.s[k+2],0)),g=v[0]-v[1];
+  v.forEach((x,i)=>{re[i].textContent=(Math.round(x*100+1e-6)/100).toFixed(2);ri[i].style.setProperty('--w',x/5*100+'%')});$('cwO').textContent=c+'%';$('cwR').hidden=c===20;
+  $('cwT').textContent=c===20?'The hybrid leads by only 0.05, so the score did not settle it. Control of age checks and refill data did.':g<0?'Below about 18%, distributor-only moves ahead. The choice depends on how much control is worth to the client.':`The hybrid leads distributor-only by ${g.toFixed(2)}. The more control matters, the clearer the choice.`};
+onRange('cw',routes);$('cwR').addEventListener('click',()=>{$('cw').value=20;fill($('cw'));routes();$('cw').focus()});routes();
+
 /* 4 Entry model: Year 3 net profit from the workbook, primary model */
 const E=[4.65797,3.46162],rt=all('#cmpr thead button');
 const about=v=>`about ₹${v.toFixed(1)} crore`,gap=about(E[0]-E[1]);
